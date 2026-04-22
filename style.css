@@ -1,0 +1,15 @@
+/* Custom smooth transitions for form steps */
+.form-step {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb; /* Blue-600 */
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
