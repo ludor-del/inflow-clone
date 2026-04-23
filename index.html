@@ -1,65 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Intake Form | Inflow Clone</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="bg-gray-50 flex items-center justify-center min-h-screen">
-
-    <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
-        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
-            <div id="progress" class="bg-blue-600 h-2.5 rounded-full" style="width: 50%"></div>
+<body class="bg-gray-100 font-sans">
+    <header class="bg-white border-b p-4 flex justify-between items-center shadow-sm">
+        <div class="text-green-600 font-bold text-xl">Parent care</div>
+        <div class="space-x-2">
+            <button class="bg-green-500 text-white px-4 py-2 rounded">Save Progress</button>
+            <button class="bg-blue-600 text-white px-4 py-2 rounded">Submit Application</button>
         </div>
+    </header>
 
-        <form id="multiStepForm">
-            <div id="step1" class="form-step">
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Patient Information</h2>
-                <p class="text-gray-500 mb-6">Let's start with the basics.</p>
-                
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Full Name</label>
-                        <input type="text" name="name" required class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Phone Number</label>
-                        <input type="tel" name="phone" placeholder="(555) 000-0000" required class="mt-1 w-full p-2 border border-gray-300 rounded-md">
-                    </div>
+    <main class="max-w-7xl mx-auto mt-8 flex gap-6 px-4">
+        <aside class="w-1/4 bg-white rounded-lg shadow h-fit overflow-hidden">
+            <div class="p-4 bg-purple-50 text-purple-800 font-bold border-b border-purple-200">
+                Demographics <span class="bg-red-500 text-white text-xs px-1 rounded ml-2">0 / 9</span>
+            </div>
+            <nav class="flex flex-col">
+                <a href="#" class="p-3 border-b bg-cyan-100 border-l-4 border-l-cyan-500 flex justify-between items-center text-sm">
+                    Personal Information <span class="text-orange-400 text-xs">✔</span>
+                </a>
+                <a href="#" class="p-3 border-b hover:bg-gray-50 text-sm">Physical Information</a>
+                <a href="#" class="p-3 border-b hover:bg-gray-50 text-sm">Address Information</a>
+                <a href="#" class="p-3 border-b hover:bg-gray-50 text-sm">Background History</a>
+                <a href="#" class="p-3 border-b hover:bg-gray-50 text-sm">Other Information</a>
+                <a href="#" class="p-3 border-b hover:bg-gray-50 text-sm">Emergency Contacts</a>
+            </nav>
+        </aside>
+
+        <section class="w-3/4 bg-white rounded-lg shadow p-8">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-lg font-semibold">Personal Information</h2>
+                <div class="space-x-2">
+                    <button class="bg-blue-600 text-white px-4 py-1 rounded text-sm">Save</button>
+                    <button class="bg-green-600 text-white px-4 py-1 rounded text-sm">Save & Proceed</button>
                 </div>
-                
-                <button type="button" onclick="nextStep()" class="w-full mt-6 bg-blue-600 text-white py-2 rounded-md font-semibold hover:bg-blue-700 transition">Next Step</button>
             </div>
 
-            <div id="step2" class="form-step hidden">
-                <h2 class="text-2xl font-bold text-gray-800 mb-2">Care Needs</h2>
-                <p class="text-gray-500 mb-6">Tell us about the services required.</p>
-                
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Service Type</label>
-                        <select name="service" class="mt-1 w-full p-2 border border-gray-300 rounded-md">
-                            <option value="home-care">Home Care Assistance</option>
-                            <option value="nursing">Skilled Nursing</option>
-                            <option value="therapy">Physical Therapy</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Additional Notes</label>
-                        <textarea name="notes" rows="3" class="mt-1 w-full p-2 border border-gray-300 rounded-md"></textarea>
-                    </div>
+            <form class="grid grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium">First Name<span class="text-red-500">*</span></label>
+                    <input type="text" placeholder="Enter First Name" class="mt-1 w-full border p-2 rounded bg-gray-50 focus:bg-white transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Middle Name</label>
+                    <input type="text" placeholder="Enter Middle Name" class="mt-1 w-full border p-2 rounded bg-gray-50">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Last Name<span class="text-red-500">*</span></label>
+                    <input type="text" placeholder="Enter Last Name" class="mt-1 w-full border p-2 rounded bg-gray-50">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Email<span class="text-red-500">*</span></label>
+                    <input type="email" placeholder="Enter Email" class="mt-1 w-full border p-2 rounded bg-gray-50">
                 </div>
                 
-                <div class="flex gap-4 mt-6">
-                    <button type="button" onclick="prevStep()" class="w-1/2 bg-gray-200 text-gray-700 py-2 rounded-md font-semibold hover:bg-gray-300 transition">Back</button>
-                    <button type="submit" class="w-1/2 bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition">Submit</button>
+                <div class="col-span-1">
+                    <label class="block text-sm font-medium">Gender<span class="text-red-500">*</span></label>
+                    <div class="mt-2 space-x-4">
+                        <label><input type="radio" name="gender"> Female</label>
+                        <label><input type="radio" name="gender"> Male</label>
+                    </div>
                 </div>
-            </div>
-        </form>
-    </div>
-
-    <script src="script.js"></script>
+            </form>
+        </section>
+    </main>
 </body>
-</html>
